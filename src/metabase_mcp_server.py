@@ -1341,14 +1341,17 @@ async def execute_sql_query(
     return await make_metabase_request(RequestMethod.POST, "/api/dataset", json=query_payload)
 
 
-if __name__ == "__main__":
+def main():
     # Start the MCP server with configuration from arguments/environment
     logger.info(f"Starting Metabase MCP Server on {HOST}:{PORT}")
     logger.info(f"Using transport: {TRANSPORT}")
     logger.info(f"Connecting to Metabase at {METABASE_URL}")
-    
+
     # Start the MCP server
     if(TRANSPORT == "stdio"):
         mcp.run(transport=TRANSPORT)
     else:
-        mcp.run(host=HOST, port=PORT, transport=TRANSPORT) 
+        mcp.run(host=HOST, port=PORT, transport=TRANSPORT)
+
+if __name__ == "__main__":
+    main() 
